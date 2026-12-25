@@ -1,0 +1,38 @@
+{
+ "id": "./",
+ "name": "Dashboard Prioritas Pengangguran 2025",
+ "short_name": "TPT 2025",
+ "description": "Peta, peringkat, tren, dan prioritas pengangguran di 514 kabupaten/kota.",
+ "lang": "id",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f9f9f9",
+ "theme_color": "#1b64be",
+ "icons": [
+  {
+   "src": "ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard Prioritas Pengangguran 2025</title>
+<meta name="claude:search" content="Dashboard interaktif tingkat pengangguran terbuka (TPT) di 514 kabupaten/kota Indonesia tahun 2025, dengan tren sejak 2017. Pengguna memfilter provinsi, jenis daerah, dan jenis kelamin, lalu melihat peta provinsi, peringkat, gap gender, dan daftar prioritas. Berisi kartu angka, peta biru, grafik garis, dan tabel. Dikenal juga sebagai peta pengangguran atau unemployment dashboard.">
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--card:#fff;--ink:#191919;--ink2:#666;--line:#e7e7e7;--m:#257de0;--f:#f47230;--p:#00b894;--crit:#dc3c3d;--warn:#fbb315;
+--c0:#cce3fd;--c1:#84b9f3;--c2:#519ced;--c3:#1b64be;--c4:#0e3d7e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--page:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#303030;--m:#338ced;--f:#e76624;--p:#00a888;
+--c0:#0e3d7e;--c1:#1b64be;--c2:#519ced;--c3:#84b9f3;--c4:#cce3fd}}
+:root[data-theme=dark]{color-scheme:dark;--page:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#303030;--m:#338ced;--f:#e76624;--p:#00a888;
+--c0:#0e3d7e;--c1:#1b64be;--c2:#519ced;--c3:#84b9f3;--c4:#cce3fd}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:28px 20px 48px}h1{font-size:28px;line-height:1.2;margin:0 0 6px}h2{font-size:17px;margin:0 0 2px}p{margin:0}
+.sub{color:var(--ink2);font-size:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0;align-items:end}label{display:grid;gap:4px;font-size:13px;color:var(--ink2)}
+select,input,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:7px 10px;min-height:38px}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--m);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:14px}.kpi b{display:block;font-size:28px;line-height:1.25}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.scroll{overflow-x:auto}
+.map{display:block;width:100%;min-width:800px;height:auto;margin:12px 0}.prov{stroke:var(--card);stroke-width:.8;stroke-linejoin:round;cursor:pointer}.prov:hover{stroke:var(--ink);stroke-width:1.2}.prov:focus{outline:none}.prov:focus-visible{stroke:var(--ink);stroke-width:2}
+.hit{fill:none;stroke:transparent;stroke-width:12;pointer-events:stroke;cursor:pointer}.sel{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;pointer-events:none}
+.map text{font-size:11px;font-weight:600;fill:var(--ink);stroke:var(--card);stroke-width:3px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2)}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}.legend i.dot{border-radius:50%}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-bottom:12px}
+.row{display:grid;grid-template-columns:minmax(110px,170px) 1fr 74px;gap:10px;align-items:center;min-height:32px;font-size:13px}.row .v{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:14px;background:var(--m);border-radius:0 4px 4px 0}
+.db{position:relative;height:20px}.db span{position:absolute;top:9px;height:2px;background:var(--ink2);opacity:.5}.db i{position:absolute;top:5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:1090px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}th button{border:0;padding:0;min-height:28px;background:none;font-weight:600;font-size:13px}
+.n{text-align:right;font-variant-numeric:tabular-nums}.pr{white-space:nowrap}.pr i{font-style:normal;margin-right:6px}.hi i{color:var(--crit)}.mid i{color:var(--warn)}.tr i{color:var(--ink2)}
+.foot{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.notes{margin-top:14px;color:var(--ink2);font-size:14px}.notes li{margin:4px 0}
+.wide{grid-template-columns:3fr 2fr}.ctl{display:flex;gap:8px;flex-wrap:wrap}#chart svg{display:block;width:100%}#chart text{font-size:12px;fill:var(--ink2)}#area{max-width:230px}
+details{margin-top:10px;font-size:13px}summary{cursor:pointer;color:var(--ink2)}details table{min-width:420px;font-size:13px}
+#tip{position:fixed;width:max-content;z-index:9;pointer-events:none;background:var(--ink);color:var(--card);padding:7px 10px;border-radius:6px;font-size:13px;white-space:pre-line;max-width:270px}
+@media(max-width:820px){.two,.wide{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.kpi:last-child{grid-column:1/-1}}
+@media(max-width:480px){.head{flex-wrap:wrap}main{padding:20px 16px}.filters label{width:100%}.row{grid-template-columns:105px 1fr 62px}.kpi b{font-size:23px}}
+</style><meta name="theme-color" content="#1b64be"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-180.png"><meta name="apple-mobile-web-app-title" content="TPT 2025">
+<style>#pasang{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}#pasang[hidden]{display:none}#pasang button{background:#1b64be;color:#fff;border-color:#1b64be}
+@media(max-width:480px){.filters{display:grid;grid-template-columns:1fr 1fr}.filters select,.filters input{width:100%;min-width:0;min-height:44px;font-size:16px}#reset{min-height:44px}}</style>
+</head><body><main>
+<h1>Dashboard Prioritas Pengangguran 2025</h1>
+<p class="sub">Tingkat Pengangguran Terbuka (TPT) di 514 kabupaten/kota. Sumber: BPS, Sakernas 2025.</p>
+<div class="filters">
+<label>Provinsi<select id="prov"></select></label>
+<label>Jenis daerah<select id="type"><option value="">Kabupaten dan kota</option><option value="1">Kota</option><option value="0">Kabupaten</option></select></label>
+<label>Tanda tren<select id="flag"><option value="">Semua daerah</option><option value="1">Tinggi terus</option><option value="2">Memburuk</option></select></label>
+<label>Angka TPT<select id="sex"><option value="t">Total</option><option value="m">Laki-laki</option><option value="f">Perempuan</option></select></label>
+<label>Cari daerah<input id="q" type="search" placeholder="Contoh: Ambon"></label><button id="reset">Atur ulang</button></div>
+<div class="kpis" id="kpis" aria-live="polite"></div>
+<section class="card"><h2>Peta TPT provinsi</h2><p class="sub" id="mapsub"></p><div class="scroll"><svg class="map" id="map" role="group" aria-label="Peta TPT 38 provinsi"></svg></div><div class="legend" id="leg"></div></section>
+<div class="two"><section class="card"><div class="head"><div><h2>Peringkat daerah</h2><p class="sub" id="ranksub"></p></div><div class="ctl"><select id="by" aria-label="Ukuran peringkat"><option value="t">Menurut TPT</option><option value="u">Menurut jumlah orang</option></select><select id="dir" aria-label="Urutan peringkat"><option value="-1">Tertinggi</option><option value="1">Terendah</option></select></div></div><div id="rank"></div></section>
+<section class="card"><div class="head"><div><h2>Gap gender terbesar</h2><p class="sub">Selisih TPT perempuan dan laki-laki, dalam poin persentase (pp)</p></div></div><div class="legend" style="margin-bottom:8px"><span><i class="dot" style="background:var(--m)"></i>Laki-laki</span><span><i class="dot" style="background:var(--f)"></i>Perempuan</span></div><div id="gap"></div></section></div>
+<div class="two wide"><section class="card"><div class="head"><div><h2>Tren TPT 2017–2025</h2><p class="sub" id="trsub"></p></div><select id="area" aria-label="Daerah pada grafik tren"></select></div><div class="legend" id="trleg"></div><div id="chart"></div><details><summary>Lihat tabel angka</summary><div class="scroll" id="trtab"></div></details></section>
+<section class="card"><div class="head"><div><h2>Perubahan terbesar</h2><p class="sub" id="chsub"></p></div></div><div class="ctl" style="margin-bottom:10px"><select id="from" aria-label="Tahun pembanding"><option value="2024">Sejak 2024</option><option value="2019">Sejak 2019 (sebelum pandemi)</option><option value="2017">Sejak 2017</option></select><select id="way" aria-label="Arah perubahan"><option value="1">Naik</option><option value="-1">Turun</option></select></div><div id="chg"></div></section></div>
+<section class="card"><h2>Daftar prioritas</h2><p class="sub" id="tsub"></p><div class="scroll"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div><div class="foot"><button id="more"></button><button id="csv">Unduh CSV</button></div></section>
+<section class="notes"><h2>Cara membaca</h2><ul id="notes"></ul><p style="margin-top:10px">Batas provinsi: <a href="https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces" style="color:inherit">Indonesia GeoJSON &amp; TopoJSON Maps (38 Provinces)</a>, <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>, diubah menjadi SVG. Batas hanya untuk ilustrasi.</p></section>
+</main><div id="tip" hidden></div>
+<script src="data.js"></script>
+<script>
+const $=i=>document.getElementById(i),fmt=(x,d=2)=>x.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}),sg=x=>(x>0?'+':x<0?'−':'')+fmt(Math.abs(x));
+const NAT=D.nat,A=D.areas.map(([n,p,k,m,f,t,h,u,ak])=>({n,p,k,m,f,t,h,u,ak,g:+(f-m).toFixed(2)}));
+const quant=(a,q)=>{a=[...a].sort((x,y)=>x-y);const i=(a.length-1)*q,l=Math.floor(i);return a[l]+(a[Math.min(l+1,a.length-1)]-a[l])*(i-l)};
+const P90=quant(A.map(a=>a.t),.9),G90=quant(A.map(a=>Math.abs(a.g)),.9),U90=quant(A.map(a=>a.u),.9);
+const org=x=>(Math.round(x/100)*100).toLocaleString('id-ID'); // perkiraan, dibulatkan ke ratusan
+A.forEach(a=>{a.y=(a.t>=P90?1:0)+(a.u>=U90?2:0);a.l=a.y?2:a.t>NAT.t?1:0;a.b=Math.abs(a.g)>=G90;
+ // Tanda tren (TPT total): 1 = tinggi terus, 2 = memburuk, 3 = keduanya. Tidak memengaruhi tingkat prioritas.
+ const h=a.h[2],e=h.length-1,high=h.every((v,i)=>v!==null&&v>NAT.h[2][i]),worse=h[e]>h[e-1]&&h[e-1]>h[e-2]&&+(h[e]-h[e-2]).toFixed(2)>=1;a.w=(high?1:0)+(worse?2:0)});
+const TL=w=>[w&1&&'Tinggi terus',w&2&&'Memburuk'].filter(Boolean),TH=w=>[w&1&&'<span><i>▬</i>Tinggi terus</span>',w&2&&'<span><i>↗</i>Memburuk</span>'].filter(Boolean).join(' ')||'–';
+const WHY=['','TPT','jumlah','TPT + jumlah'];const LV=['Tidak prioritas','Menengah','Tinggi'],IC=['','▲','◆'],SX={t:'total',m:'laki-laki',f:'perempuan'};
+const S0={prov:'',type:'',flag:'',by:'t',sex:'t',q:'',dir:-1,sort:'t',asc:false,all:false,area:'',from:2024,way:1};let S={...S0};
+const cls=v=>v<3?0:v<4?1:v<=4.85?2:v<6?3:4;
+$('prov').innerHTML='<option value="">Semua provinsi</option>'+D.provs.map((p,i)=>`<option value="${i}">${p.n}</option>`).join('');
+$('leg').innerHTML=['< 3%','3–3,99%','4–4,85%','4,86–5,99%','≥ 6%'].map((x,i)=>`<span><i style="background:var(--c${i})"></i>${x}</span>`).join('');
+$('notes').innerHTML=[`<b>Prioritas tinggi:</b> TPT total termasuk 10% tertinggi (minimal ${fmt(P90)}%), atau jumlah penganggur termasuk 10% terbanyak (minimal ${org(U90)} orang). Alasannya ditulis dalam kurung.`,`<b>Prioritas menengah:</b> TPT total di atas angka nasional ${fmt(NAT.t)}%, tetapi tidak memenuhi syarat prioritas tinggi.`,`<b>Gap besar:</b> selisih laki-laki dan perempuan termasuk 10% terbesar (minimal ${fmt(G90)} pp).`,`<b>Tinggi terus:</b> TPT total di atas angka nasional setiap tahun dari 2017 sampai 2025 (${A.filter(a=>a.w&1).length} daerah).`,`<b>Memburuk:</b> TPT total naik dua tahun berturut-turut (2023–2025) dengan kenaikan minimal 1 pp (${A.filter(a=>a.w&2).length} daerah).`,'Prioritas dan tanda tren adalah aturan dashboard ini, bukan kategori resmi BPS, dan tidak berubah saat Anda memilih TPT laki-laki atau perempuan. Tanda tren tidak mengubah tingkat prioritas.','<b>Jumlah penganggur</b> adalah perkiraan, dihitung dari TPT dan <a href="https://www.bps.go.id/id/statistics-table/2/MjgyNSMy/penduduk-berumur-15-tahun-keatas-yang-bekerja-selama-seminggu-terakhir-menurut-kabupaten-kota-dan-lapangan-usaha--orang-.html" style="color:inherit">jumlah penduduk bekerja (BPS, 2025)</a>, lalu dibulatkan ke ratusan. Totalnya sesuai dengan angka resmi BPS, sekitar 7,46 juta orang.','Jumlah pekerja Mamberamo Tengah kosong di tabel BPS, sehingga dihitung dari total provinsi dikurangi kabupaten lain.','TPT rendah belum tentu berarti sejahtera, karena pekerja informal dan setengah menganggur tetap tercatat bekerja.','Angka daerah berasal dari survei, jadi selisih kecil antardaerah belum tentu bermakna.','Tren memakai <a href="https://www.bps.go.id/id/statistics-table/2/MjgyNCMy/tingkat-pengangguran-terbuka-menurut-jenis-kelamin-dan-kabupaten-kota.html" style="color:inherit">tabel BPS yang sama</a> untuk 2017–2025. Lonjakan tahun 2020 bertepatan dengan pandemi COVID-19.','Garis provinsi di wilayah Papua dimulai tahun 2024, karena angka sebelumnya mencakup wilayah sebelum pemekaran. Data Lombok Utara tahun 2018 tidak tersedia.','26 baris ganda di Papua dan Papua Barat dihapus; daerahnya ditempatkan di provinsi pemekaran.'].map(x=>`<li>${x}</li>`).join('');
+const COL=[['n','Daerah'],['pn','Provinsi'],['m','Laki-laki (%)',1],['f','Perempuan (%)',1],['t','Total (%)',1],['g','Gap (pp)',1],['u','Penganggur (orang)',1],['l','Prioritas'],['w','Tren']];
+const base=()=>A.filter(a=>(S.prov===''||a.p==S.prov)&&(S.type===''||a.k==S.type)&&(S.flag===''||a.w&S.flag)&&a.n.toLowerCase().includes(S.q.toLowerCase().trim()));
+const tipA=a=>`${a.n}, ${D.provs[a.p].n}\nTotal ${fmt(a.t)}%\nLaki-laki ${fmt(a.m)}% · Perempuan ${fmt(a.f)}%\nPerkiraan penganggur ${org(a.u)} orang\nAngkatan kerja ${org(a.ak)} orang`;
+const none='<p class="sub">Tidak ada daerah yang cocok. Ubah filter atau kata pencarian.</p>';
+const KECIL=['DKI Jakarta','DI Yogyakarta'],GESER={'DKI Jakarta':[4,-12],'DI Yogyakarta':[0,14],'Bali':[0,15],'Kepulauan Riau':[0,14]}; // area klik diperbesar; label digeser ke laut
+$('map').setAttribute('viewBox','0 0 '+D.box.join(' '));
+const KI={m:0,f:1,t:2},Y=D.years;let series=[],geo=null;
+function trend(L){
+ const k=KI[S.sex],opts=[...L].sort((a,b)=>a.n.localeCompare(b.n,'id'));
+ // Tanpa pilihan (atau pilihan di luar filter): pakai daerah dengan TPT tertinggi.
+ const cur=L.find(a=>a.n===S.area)||[...L].sort((a,b)=>b[S.sex]-a[S.sex])[0];
+ $('area').innerHTML=opts.map(a=>`<option${a===cur?' selected':''}>${a.n}</option>`).join('');$('area').disabled=!L.length;
+ const pi=cur?cur.p:S.prov===''?null:+S.prov;
+ series=[cur&&{n:cur.n,c:'var(--m)',v:cur.h[k]},pi!==null&&{n:D.provs[pi].n,c:'var(--p)',v:D.provs[pi].h[k]},{n:'Nasional',c:'var(--ink2)',v:NAT.h[k],dash:1}].filter(Boolean);
+ $('trsub').textContent=`TPT ${SX[S.sex]} (%) dibandingkan dengan provinsi dan nasional`;
+ $('trleg').innerHTML=series.map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join('');
+ $('trtab').innerHTML=`<table><thead><tr><th>Tahun</th>${series.map(s=>`<th class="n">${s.n}</th>`).join('')}</tr></thead><tbody>${Y.map((y,i)=>`<tr><td>${y}</td>${series.map(s=>`<td class="n">${s.v[i]===null?'–':fmt(s.v[i])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ chart();
+ const b=Y.indexOf(+S.from),C=L.filter(a=>a.h[k][b]!==null).map(a=>({a,d:+(a[S.sex]-a.h[k][b]).toFixed(2)})),up=C.filter(c=>c.d>0).length,dn=C.filter(c=>c.d<0).length;
+ const T=C.filter(c=>c.d*S.way>0).sort((x,y)=>S.way*(y.d-x.d)).slice(0,10),mx=Math.max(...T.map(c=>Math.abs(c.d)),.01);
+ $('chsub').textContent=`TPT ${SX[S.sex]}: ${up} daerah naik, ${dn} turun`;
+ $('chg').innerHTML=T.map(c=>`<div class="row" data-tip="${c.a.n}, ${D.provs[c.a.p].n}\n${S.from}: ${fmt(c.a.h[k][b])}%\n2025: ${fmt(c.a[S.sex])}%"><span>${c.a.n}</span><div><div class="bar" style="width:${Math.abs(c.d)/mx*100}%"></div></div><span class="v">${sg(c.d)} pp</span></div>`).join('')||'<p class="sub">Tidak ada daerah dengan arah perubahan ini.</p>';
+}
+function chart(){
+ const w=Math.max(260,$('chart').clientWidth),h=270,l=30,r=14,t=14,b=26,all=series.flatMap(s=>s.v).filter(v=>v!==null),top=Math.max(4,Math.ceil(Math.max(...all)/2)*2),st=top>10?4:2;
+ const x=i=>l+(w-l-r)*i/(Y.length-1),y=v=>t+(h-t-b)*(1-v/top);geo={x,w};let g='';
+ for(let v=0;v<=top;v+=st)g+=`<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${y(v)}" text-anchor="end" dominant-baseline="central">${v}</text>`;
+ g+=Y.map((q,i)=>w<420&&i%2?'':`<text x="${x(i)}" y="${h-6}" text-anchor="middle">${q}</text>`).join('')+'<line id="cross" y1="'+t+'" y2="'+(h-b)+'" stroke="var(--ink2)" visibility="hidden"/>';
+ for(const s of [...series].reverse()){let d='',on=false;s.v.forEach((v,i)=>{if(v===null){on=false;return}d+=(on?'L':'M')+x(i)+' '+y(v);on=true});
+  g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"${s.dash?' stroke-dasharray="5 5"':''}/>`+s.v.map((v,i)=>v===null||(s.dash&&i<8)?'':`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${s.c}" stroke="var(--card)" stroke-width="2"/>`).join('')}
+ $('chart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" height="${h}" role="img" aria-label="Grafik garis TPT 2017 sampai 2025; angkanya ada di tabel di bawah grafik">${g}</svg>`;
+}
+let sorted=[];
+function draw(){
+ const L=base(),x=S.sex,top=[...L].sort((a,b)=>b[x]-a[x])[0];
+ $('kpis').innerHTML=[[`TPT nasional ${SX[x]}`,fmt(NAT[x])+'%','Agustus 2025'],['Daerah di atas nasional',L.filter(a=>a[x]>NAT[x]).length,`dari ${L.length} daerah terpilih, TPT ${SX[x]}`],['Prioritas tinggi',L.filter(a=>a.l==2).length,`${L.filter(a=>a.b).length} daerah punya gap gender besar`],[`TPT ${SX[x]} tertinggi`,top?fmt(top[x])+'%':'–',top?top.n:'Tidak ada data'],['Perkiraan penganggur',org(L.reduce((s,a)=>s+a.u,0)),`orang, dari ${org(L.reduce((s,a)=>s+a.ak,0))} angkatan kerja`]].map(k=>`<div class="card kpi"><span class="sub">${k[0]}</span><b>${k[1]}</b><span class="sub">${k[2]}</span></div>`).join('');
+ $('mapsub').textContent=`TPT ${SX[x]} per provinsi. Klik provinsi untuk memfilter; filter lainnya selain angka TPT tidak mengubah peta.`;
+ const tp=p=>`${p.n}\nTotal ${fmt(p.t)}%\nLaki-laki ${fmt(p.m)}% · Perempuan ${fmt(p.f)}%`;
+ $('map').innerHTML=D.provs.map((p,i)=>`<path class="prov" d="${p.d}" data-p="${i}" tabindex="0" role="button" aria-pressed="${S.prov===String(i)}" aria-label="${p.n} ${fmt(p[x])}%" data-tip="${tp(p)}" fill="var(--c${cls(p[x])})"/>`).join('')
+ +D.provs.map((p,i)=>KECIL.includes(p.n)?`<path class="hit" d="${p.d}" data-p="${i}" data-tip="${tp(p)}"/>`:'').join('')
+ +(S.prov!==''?`<path class="sel" d="${D.provs[S.prov].d}"/>`:'')
+ +D.provs.map(p=>{const o=GESER[p.n]||[0,0];return `<text x="${p.c[0]+o[0]}" y="${p.c[1]+o[1]}">${fmt(p[x],1)}</text>`}).join('');
+ const z=S.by=='u'?'u':x,R=[...L].sort((a,b)=>S.dir*(a[z]-b[z])).slice(0,10),mx=Math.max(...L.map(a=>a[z]),1);
+ $('ranksub').textContent=`${z=='u'?'Perkiraan jumlah penganggur (laki-laki dan perempuan)':'TPT '+SX[x]}, ${R.length} dari ${L.length} daerah terpilih`;
+ $('rank').innerHTML=R.map(a=>`<div class="row" data-tip="${tipA(a)}"><span>${a.n}</span><div><div class="bar" style="width:${a[z]/mx*100}%"></div></div><span class="v">${z=='u'?org(a.u):fmt(a[x])+'%'}</span></div>`).join('')||none;
+ const G=[...L].sort((a,b)=>Math.abs(b.g)-Math.abs(a.g)).slice(0,10),gm=Math.max(...G.flatMap(a=>[a.m,a.f]),1),ps=v=>3+v/gm*94;
+ $('gap').innerHTML=G.map(a=>`<div class="row" data-tip="${tipA(a)}"><span>${a.n}</span><div class="db"><span style="left:${ps(Math.min(a.m,a.f))}%;width:${ps(Math.max(a.m,a.f))-ps(Math.min(a.m,a.f))}%"></span><i style="left:${ps(a.m)}%;background:var(--m)"></i><i style="left:${ps(a.f)}%;background:var(--f)"></i></div><span class="v">${sg(a.g)} pp</span></div>`).join('')||none;
+ trend(L);
+ const key=a=>S.sort=='l'?a.l*4+a.y:S.sort=='pn'?D.provs[a.p].n:a[S.sort];
+ sorted=[...L].sort((a,b)=>{const u=key(a),v=key(b),d=typeof u=='string'?u.localeCompare(v,'id'):u-v;return (S.asc?d:-d)||b.t-a.t});
+ $('th').innerHTML=COL.map(c=>`<th class="${c[2]?'n':''}" aria-sort="${S.sort==c[0]?(S.asc?'ascending':'descending'):'none'}"><button data-s="${c[0]}">${c[1]}${S.sort==c[0]?(S.asc?' ↑':' ↓'):''}</button></th>`).join('');
+ const T=S.all?sorted:sorted.slice(0,15);
+ $('tb').innerHTML=T.map(a=>`<tr><td>${a.n}</td><td>${D.provs[a.p].n}</td><td class="n">${fmt(a.m)}</td><td class="n">${fmt(a.f)}</td><td class="n">${fmt(a.t)}</td><td class="n">${sg(a.g)}</td><td class="n">${org(a.u)}</td><td class="pr ${['','mid','hi'][a.l]}">${a.l?`<i>${IC[a.l]}</i>${LV[a.l]}${a.y?` (${WHY[a.y]})`:''}`:'–'}${a.b?' · Gap besar':''}</td><td class="pr tr">${TH(a.w)}</td></tr>`).join('')||`<tr><td colspan="9">${none}</td></tr>`;
+ $('tsub').textContent=`Menampilkan ${T.length} dari ${L.length} daerah. Klik judul kolom untuk mengurutkan.`;
+ $('more').hidden=L.length<=15;$('more').textContent=S.all?'Tampilkan 15 saja':`Tampilkan semua ${L.length}`;$('csv').disabled=!L.length;
+}
+$('area').onchange=e=>{S.area=e.target.value;draw()};for(const i of ['from','way'])$(i).onchange=e=>{S[i]=+e.target.value;draw()};
+for(const i of ['prov','type','flag','sex','by','dir'])$(i).onchange=e=>{S[i]=i=='dir'?+e.target.value:e.target.value;draw()};
+$('q').oninput=e=>{S.q=e.target.value;draw()};
+$('reset').onclick=()=>{S={...S0};for(const i of ['prov','type','flag','sex','q','by','dir','from','way'])$(i).value=S[i];draw()};
+$('map').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const i=b.dataset.p;S.prov=S.prov===i?'':i;$('prov').value=S.prov;$('tip').hidden=true;draw();$('map').querySelector(`[data-p="${i}"]`).focus({preventScroll:true})};
+$('map').onkeydown=e=>{if((e.key=='Enter'||e.key==' ')&&e.target.dataset.p){e.preventDefault();$('map').onclick(e)}};
+$('th').onclick=e=>{const s=e.target.dataset.s;if(!s)return;S.asc=S.sort==s?!S.asc:(s=='n'||s=='pn');S.sort=s;draw();$('th').querySelector(`[data-s="${s}"]`).focus()};
+$('more').onclick=()=>{S.all=!S.all;draw()};
+let dl=null;if(window.claude?.use){$('csv').hidden=true;claude.use('downloads').then(d=>{if(d){dl=d;$('csv').hidden=false}}).catch(()=>{})}
+$('csv').onclick=async()=>{const r=[COL.map(c=>c[1]).concat('Gap besar','Angkatan kerja (orang)'),...sorted.map(a=>[a.n,D.provs[a.p].n,a.m,a.f,a.t,a.g,a.u,LV[a.l]+(a.y?` (${WHY[a.y]})`:''),TL(a.w).join(' + ')||'-',a.b?'Ya':'Tidak',a.ak])];const bl=new Blob(['\ufeff'+r.map(x=>x.map(v=>`"${v}"`).join(',')).join('\r\n')],{type:'text/csv'});if(dl){try{await dl.save({filename:'prioritas-tpt-2025.csv',data:bl})}catch{}return}const u=URL.createObjectURL(bl);const l=document.createElement('a');l.href=u;l.download='prioritas-tpt-2025.csv';l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+const tip=$('tip');
+function show(el,x,y){tip.textContent=el.dataset.tip;tip.hidden=false;tip.style.left=Math.max(4,Math.min(x+12,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=(y+tip.offsetHeight+20>innerHeight?y-tip.offsetHeight-10:y+14)+'px'}
+document.onpointermove=e=>{const c=e.target.closest?.('#chart svg'),cr=$('cross');if(c){const bx=c.getBoundingClientRect(),i=Math.max(0,Math.min(8,Math.round((e.clientX-bx.left-geo.x(0))/(geo.x(1)-geo.x(0)))));cr.setAttribute('x1',geo.x(i));cr.setAttribute('x2',geo.x(i));cr.setAttribute('visibility','visible');show({dataset:{tip:Y[i]+'\n'+series.map(s=>s.n+': '+(s.v[i]===null?'tidak ada data':fmt(s.v[i])+'%')).join('\n')}},e.clientX,e.clientY);return}cr?.setAttribute('visibility','hidden');const t=e.target.closest?.('[data-tip]');t?show(t,e.clientX,e.clientY):tip.hidden=true};
+$('map').addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){const r=e.target.getBoundingClientRect();show(e.target,r.left,r.bottom)}});$('map').addEventListener('focusout',()=>tip.hidden=true);
+addEventListener("scroll",()=>tip.hidden=true,{passive:true});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(chart,120)});
+const mulai=d=>{if(d?.S)S={...S0,...d.S};for(const i of ['prov','type','flag','sex','q','by','dir','from','way'])$(i).value=S[i];draw()};
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(mulai):mulai(window.claude?.hot?.data);
+</script><script>
+{const box=document.createElement('div');box.id='pasang';box.hidden=true;document.querySelector('.filters').before(box);
+const terpasang=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let ev;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;box.innerHTML='<button>Pasang aplikasi</button><span class="sub">Buka dari layar utama, bisa tanpa internet.</span>';box.hidden=false;box.firstChild.onclick=async()=>{ev.prompt();await ev.userChoice;box.hidden=true}});
+addEventListener('appinstalled',()=>box.hidden=true);
+if(!terpasang&&/iPhone|iPad/.test(navigator.userAgent)){box.innerHTML='<span class="sub">Untuk memasang: buka di Safari, ketuk Bagikan, lalu <b>Tambah ke Layar Utama</b>.</span>';box.hidden=false}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(e=>console.error('Mode offline gagal:',e))}
+</script></body></html>
